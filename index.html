@@ -150,25 +150,90 @@
     }
 
     const bank = [
-        { q: "If you died to save the world, but no one ever knew, would the erasure of your name be:", a: [{t:"Irrelevant; as long as the logic holds", r:10, l:10, e:0}, {t:"A necessary sacrifice for the survival of civilization", r:5, l:6, e:4}, {t:"A heartbreaking tragedy", r:1, l:2, e:10}] },
-        { q: "A life-support system is failing. There is only enough air for half the group. You:", a: [{t:"Allocate resources objectively based on each person’s value to the group", r:10, l:10, e:0}, {t:"Hold a lottery to give every individual an equal chance.", r:5, l:5, e:5}, {t:"Let the survivors collectively decide who should receive the available oxygen.", r:1, l:2, e:10}] },
-        { q: "Sophons have interfered with all high-energy particle accelerators. Experimental data can no longer be trusted. You:", a: [{t:"Abandon experimental data and rely entirely on mathematical models", r:8, l:9, e:1}, {t:"Accept the distorted data and search for clues hidden within it", r:10, l:10, e:0}, {t:" Cross-reference multiple indirect sources in an attempt to reconstruct the truth.", r:5, l:5, e:5}] },
-        { q: "When the survival of a local civilization conflicts with the overall order of the universe, you would:", a: [{t:"Accept the extinction of individuals in exchange for rebooting the system at its foundation", r:10, l:10, e:0}, {t:"Save the species; local value is higher.", r:1, l:2, e:10}, {t:"Maintain the status quo as long as possible, until the balance inevitably collapses", r:5, l:5, e:5}] },
-        { q: "To preserve a record of humanity for a billion years, your first priority would be:", a: [{t:"Physical laws and logic.", r:10, l:10, e:0}, {t:"DNA sequences.", r:5, l:6, e:5}, {t:"The evolution of humanity’s collective consciousness.", r:3, l:4, e:8}] },
-        { q: "A weapon sits between you and a stranger. You:", a: [{t:"Destroy it immediately.", r:2, l:2, e:10}, {t:"Take control of it immediately", r:10, l:10, e:0}, {t:"Maintain distance and observe the stranger’s intentions before making a move.", r:5, l:5, e:6}] },
-        { q: "To secure the transmission, the fleet requires a biological catalyst derived from the neural tissue of a living relative. Would you personally perform the extraction on your own child if it were the only way to send the signal?", a: [{t:"Proceed immediately. Species survival overrides biological sentiment.", r:10, l:10, e:0}, {t:"Authorize others. Ensure the mission succeeds while preserving your personal moral boundaries", r:7, l:6, e:3}, {t:"Refuse. A civilization requiring this has already extinguished its humanity and is not worth saving.", r:1, l:1, e:10}] },
-        { q: "To neutralize pressure from a competitor, you apply:", a: [{t:"Exponential pressure.", r:8, l:8, e:3}, {t:"An ultimate response; completely stripping them of their capabilities", r:10, l:10, e:0}, {t:"A linear response, avoiding anything that might attract the competitor’s attention", r:4, l:5, e:8}] },
-        { q: "At what point does a society lose its 'humanity'?", a: [{t:"When logic dictates every individual's choices.", r:10, l:10, e:0}, {t:"When the survival of the many requires sacrificing the innocent.", r:5, l:5, e:5}, {t:"When the memory of past emotions is no longer recorded.", r:1, l:1, e:10}] },
-        { q: "A collapse is inevitable in 500 years. You:", a: [{t:"Force the collapse now and rebuild", r:10, l:10, e:0}, {t:"Attempt temporary repairs", r:3, l:4, e:8}, {t:"Maximize the use of available survival resources", r:1, l:2, e:10}] },
-        { q: "One lie requires ten more lies to sustain it. You:", a: [{t:"Keep lying; stability comes above all else", r:10, l:10, e:0}, {t:"Admit the lie and accept the chaos", r:3, l:5, e:7}, {t:"Construct a greater truth", r:6, l:7, e:4}] },
-        { q: "The bunker is full. Just as the airlock seals, a close friend who once saved your life arrives outside. Reopening it could endanger everyone inside. You:", a: [{t:"Keep it sealed. Collective survival outweighs personal bonds.", r:10, l:10, e:0}, {t:"Calculate whether one more person can be accommodated, then act strictly according to the result, whatever it may be.", r:5, l:5, e:5}, {t:"Give up your own place and let your friend take it.", r:2, l:1, e:10}] },
-        { q: "Calculation preference:", a: [{t:"1% chance of catastrophe.", r:1, l:1, e:10}, {t:"100% chance of managed failure.", r:10, l:10, e:0}, {t:"50% unknown outcome.", r:5, l:5, e:5}] },
-        { q: "Winning is defined as:", a: [{t:"The complete elimination of the opponent", r:10, l:10, e:0}, {t:"Survival in any form, at any cost.", r:8, l:9, e:1}, {t:"Preserving one’s identity and moral values intact", r:1, l:1, e:10}] },
-        { q: "The core members of a critical mission are no longer available. You are among the remaining members. You:", a: [{t:"Take command and assume responsibility for the mission.", r:10, l:10, e:0}, {t:"Abandon the mission. Continuing under the current program would be a waste of resources.", r:5, l:5, e:5}, {t:"Wait for instructions from higher command before making further decisions.", r:3, l:10, e:4}] },
-        { q: "You have one final minute to address the world:", a: [{t:"State the ultimate truths of the universe", r:10, l:10, e:0}, {t:"Speak of the resilience life has demonstrated across the ages", r:3, l:3, e:8}, {t:"Say nothing.", r:10, l:8, e:1}] }
+        { q: "If you died to save the world, but no one ever knew, would the erasure of your name be:", a: [
+            {t:"Irrelevant; as long as the logic holds", score:9},
+            {t:"A necessary sacrifice for the survival of civilization", score:11},
+            {t:"A heartbreaking tragedy", score:0}
+        ]},
+        { q: "A life-support system is failing. There is only enough air for half the group. You:", a: [
+            {t:"Allocate resources objectively based on each person’s value to the group", score:11},
+            {t:"Hold a lottery to give every individual an equal chance.", score:6},
+            {t:"Let the survivors collectively decide who should receive the available oxygen.", score:7}
+        ]},
+        { q: "Sophons have interfered with all high-energy particle accelerators. Experimental data can no longer be trusted. You:", a: [
+            {t:"Abandon experimental data and rely entirely on mathematical models", score:7},
+            {t:"Accept the distorted data and search for clues hidden within it", score:10},
+            {t:" Cross-reference multiple indirect sources in an attempt to reconstruct the truth.", score:12}
+        ]},
+        { q: "When the survival of a local civilization conflicts with the overall order of the universe, you would:", a: [
+            {t:"Accept the extinction of individuals in exchange for rebooting the system at its foundation", score:11},
+            {t:"Save the species; local value is higher.", score:4},
+            {t:"Maintain the status quo as long as possible, until the balance inevitably collapses", score:7}
+        ]},
+        { q: "To preserve a record of humanity for a billion years, your first priority would be:", a: [
+            {t:"Physical laws and logic.", score:9},
+            {t:"DNA sequences.", score:8},
+            {t:"The evolution of humanity’s collective consciousness.", score:6}
+        ]},
+        { q: "A weapon sits between you and a stranger. You:", a: [
+            {t:"Destroy it immediately.", score:4},
+            {t:"Take control of it immediately", score:11},
+            {t:"Maintain distance and observe the stranger’s intentions before making a move.", score:8}
+        ]},
+        { q: "To secure the transmission, the fleet requires a biological catalyst derived from the neural tissue of a living relative. Would you personally perform the extraction on your own child if it were the only way to send the signal?", a: [
+            {t:"Proceed immediately. Species survival overrides biological sentiment.", score:10},
+            {t:"Authorize others. Ensure the mission succeeds while preserving your personal moral boundaries", score:12},
+            {t:"Refuse. A civilization requiring this has already extinguished its humanity and is not worth saving.", score:2}
+        ]},
+        { q: "To neutralize pressure from a competitor, you apply:", a: [
+            {t:"Exponential pressure.", score:10},
+            {t:"An ultimate response; completely stripping them of their capabilities", score:8},
+            {t:"A linear response, avoiding anything that might attract the competitor’s attention", score:6}
+        ]},
+        { q: "At what point does a society lose its 'humanity'?", a: [
+            {t:"When logic dictates every individual's choices.", score:9},
+            {t:"When the survival of the many requires sacrificing the innocent.", score:7},
+            {t:"When the memory of past emotions is no longer recorded.", score:4}
+        ]},
+        { q: "A collapse is inevitable in 500 years. You:", a: [
+            {t:"Force the collapse now and rebuild", score:8},
+            {t:"Attempt temporary repairs", score:6},
+            {t:"Maximize the use of available survival resources", score:10}
+        ]},
+        { q: "One lie requires ten more lies to sustain it. You:", a: [
+            {t:"Keep lying; stability comes above all else", score:8},
+            {t:"Admit the lie and accept the chaos", score:4},
+            {t:"Construct a greater truth", score:11}
+        ]},
+        { q: "The bunker is full. Just as the airlock seals, a close friend who once saved your life arrives outside. Reopening it could endanger everyone inside. You:", a: [
+            {t:"Keep it sealed. Collective survival outweighs personal bonds.", score:9},
+            {t:"Calculate whether one more person can be accommodated, then act strictly according to the result, whatever it may be.", score:12},
+            {t:"Give up your own place and let your friend take it.", score:4}
+        ]},
+        { q: "Calculation preference:", a: [
+            {t:"1% chance of catastrophe.", score:7},
+            {t:"100% chance of managed failure.", score:12},
+            {t:"50% unknown outcome.", score:5}
+        ]},
+        { q: "Winning is defined as:", a: [
+            {t:"The complete elimination of the opponent", score:10},
+            {t:"Survival in any form, at any cost.", score:11},
+            {t:"Preserving one’s identity and moral values intact", score:4}
+        ]},
+        { q: "The core members of a critical mission are no longer available. You are among the remaining members. You:", a: [
+            {t:"Take command and assume responsibility for the mission.", score:12},
+            {t:"Abandon the mission. Continuing under the current program would be a waste of resources.", score:3},
+            {t:"Wait for instructions from higher command before making further decisions.", score:6}
+        ]},
+        { q: "You have one final minute to address the world:", a: [
+            {t:"State the ultimate truths of the universe", score:7},
+            {t:"Speak of the resilience life has demonstrated across the ages", score:4},
+            {t:"Say nothing.", score:7}
+        ]}
     ];
 
-    let current = 0, R = 0, L = 0, E = 0;
+    let current = 0, totalScore = 0;
+
     function startAudit() { 
         auditCount++;
         localStorage.setItem('sophon_audits_v28', auditCount);
@@ -186,7 +251,7 @@
         document.getElementById('q-text').innerText = `> ${data.q}`;
         data.a.sort(()=>Math.random()-0.5).forEach(opt => {
             let div = document.createElement('div'); div.className = "option"; div.innerText = opt.t;
-            div.onclick = () => { R+=opt.r; L+=opt.l; E+=opt.e; current++; setTimeout(nextQ, 100); };
+            div.onclick = () => { totalScore += opt.score; current++; setTimeout(nextQ, 100); };
             container.appendChild(div);
         });
         setTimeout(() => { container.style.pointerEvents = "auto"; }, 200);
@@ -196,9 +261,21 @@
         document.getElementById('step-count').innerText = "AXIOM_AUDIT";
         document.getElementById('quiz-page').classList.remove('active');
         document.getElementById('result-page').classList.add('active');
-        let raw = (R + L) - (E * 1.5); 
-        let score = (raw / 320) * 100;
-        if (score > 100) score = 100; if (score < 0) score = 0;
+
+        let score;
+
+        if (totalScore <= 96) {
+            score = 0;
+        } else if (totalScore <= 143) {
+            score = 0.1 + (totalScore - 97) * (89.8 / 46);
+        } else if (totalScore <= 148) {
+            score = 90 + (totalScore - 144) * (9.9 / 4);
+        } else {
+            score = 100;
+        }
+
+        score = Math.round(score * 10) / 10;
+
         document.getElementById('score-display').innerText = score.toFixed(1) + "%";
         const title = document.getElementById('profile-title');
         const content = document.getElementById('analysis-content');
