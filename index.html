@@ -263,19 +263,32 @@
         document.getElementById('result-page').classList.add('active');
 
         let score;
-        
-        if (totalScore <= 71) {
+        if (totalScore <= 63) {
             score = 0;
-        } else if (totalScore <= 75) {
-            score = 0.1 + (totalScore - 72) * (9.9 / 3);
-        } else if (totalScore <= 167) {
-            score = 10 + (totalScore - 76) * (79.9 / 91);
-        } else if (totalScore <= 169) {
-            score = 90 + (totalScore - 168) * 9.9;
+        } else if (totalScore <= 98) {
+            score = 0.1 + (totalScore - 64) * (9.8 / 34);
+        } else if (totalScore <= 104) {
+            score = 10 + (totalScore - 99) * (9.9 / 5);
+        } else if (totalScore <= 109) {
+            score = 20 + (totalScore - 105) * (9.9 / 4);
+        } else if (totalScore <= 114) {
+            score = 30 + (totalScore - 110) * (9.9 / 4);
+        } else if (totalScore <= 118) {
+            score = 40 + (totalScore - 115) * (9.9 / 3);
+        } else if (totalScore <= 123) {
+            score = 50 + (totalScore - 119) * (9.9 / 4);
+        } else if (totalScore <= 129) {
+            score = 60 + (totalScore - 124) * (9.9 / 5);
+        } else if (totalScore <= 137) {
+            score = 70 + (totalScore - 130) * (9.9 / 7);
+        } else if (totalScore <= 164) {
+            score = 80 + (totalScore - 138) * (9.9 / 26);
+        } else if (totalScore <= 166) {
+            score = 90 + (totalScore - 165) * 9.9;
         } else {
             score = 100;
         }
-
+        
         score = Math.round(score * 10) / 10;
 
         document.getElementById('score-display').innerText = score.toFixed(1) + "%";
