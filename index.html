@@ -263,13 +263,15 @@
         document.getElementById('result-page').classList.add('active');
 
         let score;
-
-        if (totalScore <= 96) {
+        
+        if (totalScore <= 71) {
             score = 0;
-        } else if (totalScore <= 143) {
-            score = 0.1 + (totalScore - 97) * (89.8 / 46);
-        } else if (totalScore <= 148) {
-            score = 90 + (totalScore - 144) * (9.9 / 4);
+        } else if (totalScore <= 75) {
+            score = 0.1 + (totalScore - 72) * (9.9 / 3);
+        } else if (totalScore <= 167) {
+            score = 10 + (totalScore - 76) * (79.9 / 91);
+        } else if (totalScore <= 169) {
+            score = 90 + (totalScore - 168) * 9.9;
         } else {
             score = 100;
         }
